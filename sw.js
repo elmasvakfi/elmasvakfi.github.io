@@ -2,9 +2,9 @@
    - Program dosyaları telefonda saklanır: uygulama internet yavaşken de anında açılır.
    - Ekran dosyası (index.html) "elmas-sayfa" deposundadır; program yeni sürümü sunucudan kendisi indirip buraya yazar.
    - Sunucuyla (Google) yapılan veri istekleri burada saklanmaz, hep doğrudan gider. */
-const SURUM = "71-2aa472fc05";
+const SURUM = "72-4f909af9e0";
 const KABUK = "elmas-kabuk-" + SURUM, SAYFA = "elmas-sayfa", YAZI = "elmas-yazi";
-const DOSYALAR = ["manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
+const DOSYALAR = ["manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/badge-96.png"];
 const surumOku = (t) => { const m = /<meta name="elmas-surum" content="([^"]*)"/.exec(t || ""); return m ? Number(m[1]) || 0 : 0; };
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
@@ -52,4 +52,30 @@ self.addEventListener("fetch", (e) => {
     })());
   }
   /* diğer her şey (Google sunucusu dahil) doğrudan gider */
+});
+
+/* Sürüm 72: telefona bildirim. Bildirimin içinde veri yoktur (gizlilik): kilit ekranında sadece kısa bir yazı çıkar,
+   ayrıntı uygulamada görünür. Dokununca uygulama açılır; simgede okunmamış işareti (nokta / sayı) gösterilir. */
+self.addEventListener("push", (e) => {
+  e.waitUntil((async () => {
+    try { if (self.navigator && self.navigator.setAppBadge) await self.navigator.setAppBadge(); } catch (x) {}
+    await self.registration.showNotification("Elmas", {
+      body: "Yeni bir bildiriminiz var. Görmek için dokunun.",
+      icon: "icons/icon-192.png",
+      badge: "icons/badge-96.png",
+      tag: "elmas-bildirim",
+      renotify: true,
+      lang: "tr",
+      data: { url: self.registration.scope }
+    });
+  })());
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const hedef = (e.notification.data && e.notification.data.url) || self.registration.scope;
+    const pencereler = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of pencereler) if (c.url.indexOf(self.registration.scope) === 0 && "focus" in c) return c.focus();
+    return self.clients.openWindow(hedef);
+  })());
 });
