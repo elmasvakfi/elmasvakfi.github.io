@@ -1,0 +1,68 @@
+ELMAS YURT TAKİP · TELEFON UYGULAMASI KURULUMU (bir kez yapılır)
+================================================================
+
+Bu klasör uygulamanın "kabuğudur": içinde talebe bilgisi YOKTUR. Veriler yine sadece
+Google tablonuzda durur; uygulama veriyi Google'daki programınızdan ister.
+App Store / Play Store gerekmez. Yeni sürümleri uygulama kendisi indirir; bu klasörü
+GitHub'a sadece BİR KEZ yüklersiniz.
+
+ÖNCE: Google Apps Script'te yeni sürümü dağıtın
+------------------------------------------------
+1. Code.gs ve Index.html dosyalarını yeni sürümle değiştirin.
+2. Dağıt › Dağıtımları yönet › (kalem) Düzenle › Sürüm: Yeni sürüm › Dağıt.
+   "Erişimi olan kişiler: Herkes" olarak kalmalı (şimdiki gibi).
+
+1) GitHub hesabı (ücretsiz)
+---------------------------
+1. https://github.com/signup adresinden ücretsiz hesap açın
+   (örnek kullanıcı adı: elmasvakfi).
+
+2) Depo oluşturun
+-----------------
+1. Sağ üstte "+" › "New repository".
+2. Repository name: yurt
+3. "Public" seçin (ücretsiz GitHub Pages için gerekli; içinde veri yok, sadece program dosyaları).
+4. "Create repository".
+
+3) Dosyaları yükleyin
+---------------------
+1. Açılan sayfada "uploading an existing file" bağlantısına tıklayın.
+2. Bu klasördeki HER ŞEYİ (index.html, sw.js, config.js, manifest.webmanifest,
+   .nojekyll ve icons klasörü) sürükleyip bırakın.
+3. Alttaki "Commit changes" düğmesine basın.
+
+4) config.js dosyasına sistem adresini yazın
+--------------------------------------------
+1. Elmas programını açın › Yönetim › "Telefon uygulaması (hızlı)" bölümü.
+2. Oradaki satırı "Kopyala" ile kopyalayın.
+   (window.ELMAS_API = "https://script.google.com/macros/s/.../exec";)
+3. GitHub'da config.js dosyasını açın › kalem simgesi (Edit) ›
+   window.ELMAS_API = ""; satırının yerine kopyaladığınız satırı yapıştırın ›
+   "Commit changes".
+
+5) GitHub Pages'i açın
+----------------------
+1. Depoda "Settings" › soldan "Pages".
+2. Source: "Deploy from a branch". Branch: "main" ve "/ (root)" › Save.
+3. 1–2 dakika sonra üstte adres çıkar: https://KULLANICIADI.github.io/yurt/
+
+6) Adresi programa kaydedin ve herkese bildirin
+------------------------------------------------
+1. Elmas programı › Yönetim › Telefon uygulaması › "Uygulama adresi" kutusuna
+   https://KULLANICIADI.github.io/yurt/ yazın › Kaydet.
+2. Aynı yerde "Yeni adresi herkese bildir" ile hocalara, velilere ve talebelere mail gider.
+   Programı eski adresten açanlar da üstte "Uygulamayı aç" uyarısı görür.
+
+HOCALAR, VELİLER VE TALEBELER NASIL YÜKLER? (bir kez)
+----------------------------------------------------
+• Android (Chrome): adresi açın › altta "Yükle" düğmesi çıkar (ya da sağ üst ⋮ › "Uygulamayı yükle").
+• iPhone (Safari): adresi açın › alttaki Paylaş (□↑) › "Ana Ekrana Ekle" › Ekle.
+  (iPhone'da mutlaka Safari ile açılmalı; WhatsApp içinden açıldıysa önce "Safari'de aç".)
+• Bundan sonra ana ekrandaki Elmas simgesinden açılır. Kullanıcı adı ve şifre aynıdır.
+
+GÜVENLİK
+--------
+• Bu klasörde ve GitHub'da hiçbir talebe/veli bilgisi yoktur.
+• Hoca ve yöneticilerin telefonunda, hızlı açılış için son veri saklanır;
+  çıkış yapınca, oturum kapanınca ve 12 saat kullanılmayınca silinir. Velilerde ve talebelerde saklanmaz.
+• Sonraki sürümlerde sadece Google Apps Script'i güncelleyin; uygulama yeni sürümü kendisi indirir.
